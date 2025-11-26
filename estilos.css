@@ -1,0 +1,136 @@
+/* 3. Fuente externa CSS (Criterio 3) */
+body {
+    font-family: 'Roboto', sans-serif; 
+    margin: 0;
+    /* 1. Degradado CSS (Criterio 1) */
+    background: linear-gradient(180deg, #1a1ca0, #b50a0a); /* Fondo con degradado lineal */
+    min-height: 100vh;
+}
+
+/* 4. Maquetación con Grid Area (Criterio 4) */
+.grid-container {
+    display: grid;
+    /* Define áreas: header, main, footer */
+    grid-template-areas: 
+        "header"
+        "contenido"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+}
+
+.header {
+    grid-area: header;
+     position: relative;
+    overflow: hidden; /* Para contener el banner */
+    min-height: 100px; /* Altura mínima para el banner */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenido {
+    grid-area: contenido;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* 2. Columnas con CSS (Criterio 2) */
+.tres-columnas {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.columna {
+    flex: 1; /* Distribuye el espacio equitativamente */
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.imagen-responsiva {
+    max-width: 100%; /* Imágenes responsivas (ejemplo en el diseño) */
+    height: auto;
+    display: block;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+/* Estilos de Formulario (Criterio 7) */
+.formulario-columna label, .formulario-columna input, .formulario-columna button {
+    display: block;
+    width: 90%;
+    margin-bottom: 10px;
+}
+.formulario-columna input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.formulario-columna button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+/* 5. Animación con Keyframes (Criterio 5) */
+.titulo-animado {
+    text-align: center;
+    color: #cc0000;
+    font-size: 2.5em;
+    /* Aplica la animación */
+    animation: slideIn 2s ease-out infinite alternate; 
+}
+
+/* Definición de la animación */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 6. Banner animado (Estilos iniciales) */
+#banner-slider {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Altura fija para el banner */
+}
+
+.banner-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0; /* Oculta todas las imágenes inicialmente */
+    transition: opacity 1s ease-in-out;
+}
+
+.banner-img.active {
+    opacity: 1; /* Muestra solo la imagen activa */
+}
+
+/* 8. Pie de página y Redes Sociales (Criterio 8) */
+.footer .redes-sociales img {
+    width: 24px;
+    height: 24px;
+    margin: 0 5px;
+    vertical-align: middle;
+}
